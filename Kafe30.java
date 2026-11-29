@@ -14,7 +14,7 @@ public class Kafe30 {
         System.out.println("1. Roti Bakar\t - Rp 15,000");
         System.out.println("1. Mie Goreng\t - Rp 15,000");
         System.out.println("============================");
-        System.out.println("1. Kopi Hitam - Rp 15.000");
+        System.out.println("Silakan pilih menu yang Anda inginkan.");
 
     }
 }
