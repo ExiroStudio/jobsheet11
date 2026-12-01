@@ -12,6 +12,14 @@ public class Kafe30 {
         System.out.print("Masukkan jam kunjung : ");
         int jamKunjung = sc.nextInt();
         Menu(nama, isMember, jamKunjung);
+        System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = sc.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = sc.nextInt();
+
+        int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
         sc.close();
     }
 
@@ -35,5 +43,11 @@ public class Kafe30 {
         System.out.println("============================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
 
+    }
+
+    public static int hitungTotalHargaNoAbsen(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = { 15000, 20000, 22000, 12000, 10000, 18000 };
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
     }
 }
