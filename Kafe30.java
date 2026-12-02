@@ -11,16 +11,66 @@ public class Kafe30 {
         boolean isMember = sc.nextLine().equalsIgnoreCase("y") ? true : false;
         System.out.print("Masukkan jam kunjung : ");
         int jamKunjung = sc.nextInt();
+
         Menu(nama, isMember, jamKunjung);
-        System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = sc.nextInt();
-        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
-        int banyakItem = sc.nextInt();
 
-        int totalBayar = hitungTotalHarga30(pilihanMenu, banyakItem);
+        int[][] pilihanMenu = new int[1][2];
+        pilihMenu(pilihanMenu, sc);
+        int totalHarga = hitungTotalHarga30(pilihanMenu);
 
+        System.out.print("Masukkan kode promo : ");
+        String kodePromo = sc.nextLine();
+        double diskon = hitungDiskon(totalHarga, kodePromo, isMember);
+        double totalBayar = totalHarga - diskon;
+        System.out.println("Total harga awal untuk pesanan Anda: Rp" + totalHarga);
+        System.out.println("Total diskon Anda\t: Rp" + diskon);
         System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
         sc.close();
+    }
+
+    static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int persenDiskon = 0;
+        if (kodePromo.equals("DISKON50")) {
+            persenDiskon = 50;
+        } else if (kodePromo.equals("DISKON30")) {
+            persenDiskon = 30;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            persenDiskon += 10;
+        }
+        return (int) (total * persenDiskon) / 100;
+    }
+
+    static void pilihMenu(int[][] pilihanMenu, Scanner sc) {
+        for (int i = 0; i < pilihanMenu.length; i++) {
+            do {
+                System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
+                pilihanMenu[i][0] = sc.nextInt();
+                if (pilihanMenu[i][0] < 1 || pilihanMenu[i][0] > 6) {
+                    System.out.println("Menu tidak tersedia");
+                }
+            } while (pilihanMenu[i][0] < 1 || pilihanMenu[i][0] > 6);
+            do {
+                System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+                pilihanMenu[i][1] = sc.nextInt();
+                if (pilihanMenu[i][1] < 1) {
+                    System.out.println("Jumlah tidak valid");
+                }
+            } while (pilihanMenu[i][1] < 1);
+            System.out.print("Ingin memesan lagi? (y/n) ");
+            sc.nextLine();
+            if (sc.nextLine().equalsIgnoreCase("y")) {
+                int[][] temp = pilihanMenu;
+                pilihanMenu = new int[temp.length + 1][2];
+                for (int j = 0; j < temp.length; j++) {
+                    pilihanMenu[j][0] = temp[j][0];
+                    pilihanMenu[j][1] = temp[j][1];
+                }
+            }
+        }
     }
 
     static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
@@ -45,9 +95,13 @@ public class Kafe30 {
 
     }
 
-    public static int hitungTotalHarga30(int pilihanMenu, int banyakItem) {
+    public static int hitungTotalHarga30(int[][] pilihanMenu) {
         int[] hargaItems = { 15000, 20000, 22000, 12000, 10000, 18000 };
-        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        int hargaTotal = 0;
+        for (int i = 0; i < pilihanMenu.length; i++) {
+            hargaTotal += hargaItems[pilihanMenu[i][0] - 1] * pilihanMenu[i][1];
+        }
         return hargaTotal;
     }
+
 }
